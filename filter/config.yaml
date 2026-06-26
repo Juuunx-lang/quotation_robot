@@ -1,0 +1,28 @@
+database:
+  host: "127.0.0.1"
+  port: 3306
+  user: "quotation_user"
+  password: "change-me"
+  name: "quotation_messages"
+
+filter:
+  poll_interval: 0.3
+  batch_size: 50
+  self_wxid: "bot_wxid_example"
+
+# port=9000 routes to agent_v2.
+agent_v2:
+  host: "agent-v2"
+  path: "/webhook/wechat"
+
+# port=9001 routes to agent_v3.
+agent_v3:
+  host: "agent-v3"
+  path: "/webhook/wechat"
+
+# Other ports route to your own downstream service.
+ser:
+  host: "downstream-service"
+  path: "/webhook"
+  default_port: 9111
+
